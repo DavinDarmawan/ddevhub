@@ -16,6 +16,20 @@
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/DavinDarmawan/ddevhub/releases/latest">
+    <img src="https://img.shields.io/badge/📥_Download_APK_(Android)-v1.0.0-4F46E5?style=for-the-badge&logo=android&logoColor=white" alt="Download DDev Hub APK" />
+  </a>
+</p>
+
+---
+
+## 📲 Cara Langsung Pakai di HP Android (Tanpa Coding)
+
+1. **Download Aplikasi:** Klik tombol **`📥 Download APK (Android)`** di atas (atau buka menu **Releases** di sebelah kanan).
+2. **Install di HP:** Buka file `.apk` yang sudah terunduh. Jika muncul peringatan keamanan, pilih **Izinkan dari sumber ini (*Allow from this source*)** lalu klik **Install**.
+3. **Daftar & Mulai:** Buka **DDev Hub**, pilih tab **Daftar Baru**, masukkan Nama, NIM, dan Kelas Anda (gunakan kata sandi berbeda dari E-Learning UTB), lalu klik **Daftar & Masuk**.
+
 ---
 
 ## 📌 Tentang Proyek (*About The Project*)
