@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="390" height="844" rx="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Status Bar -->
+  <g id="StatusBar">
+    <text x="24" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">09:41</text>
+    <g transform="translate(320, 22)">
+      <!-- Signal -->
+      <path d="M0 10 L3 10 L3 14 L0 14 Z M5 7 L8 7 L8 14 L5 14 Z M10 4 L13 4 L13 14 L10 14 Z" fill="#0F172A"/>
+      <!-- Wifi -->
+      <path d="M18 4 A8 8 0 0 1 28 4 M20 7 A5 5 0 0 1 26 7 M23 11 A1.5 1.5 0 1 1 23 11.1" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+      <!-- Battery -->
+      <rect x="34" y="3" width="20" height="11" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="36" y="5" width="13" height="7" rx="1.5" fill="#0F172A"/>
+      <path d="M55 6 L55 10" stroke="#0F172A" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Screen Body -->
+  
+  <!-- Header Card -->
+  <g transform="translate(0, 44)">
+    <rect width="390" height="210" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <!-- Avatar -->
+    <g transform="translate(151, 20)">
+      <circle cx="44" cy="44" r="44" fill="url(#primaryGrad)"/>
+      <text x="44" y="56" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF">D</text>
+      <!-- Camera Badge -->
+      <circle cx="72" cy="72" r="14" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M67 72 h10 M72 67 v10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <text x="195" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#0F172A">Davin Darmawan</text>
+    <text x="195" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">NIM: 24552011310 • <tspan fill="#4F46E5" font-weight="bold">Admin Sistem</tspan></text>
+    
+    <rect x="125" y="172" width="140" height="26" rx="8" fill="#EEF2FF"/>
+    <text x="195" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">✏️ Edit Kelas &amp; Nama</text>
+  </g>
+
+  <!-- Content Menu -->
+  <g transform="translate(20, 274)">
+    <!-- E-Learning Active Sync Card -->
+    <rect width="350" height="66" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+    <rect x="14" y="14" width="38" height="38" rx="10" fill="#DCFCE7"/>
+    <path d="M25 33 A8 8 0 1 1 37 38" stroke="#16A34A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="64" y="32" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#166534">Sesi E-Learning Aktif</text>
+    <text x="64" y="48" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#15803D">Auto-Sync Otomatis Berjalan</text>
+    <rect x="264" y="18" width="72" height="30" rx="8" fill="#16A34A"/>
+    <text x="300" y="37" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">Perbarui</text>
+
+    <!-- Menu List Card -->
+    <g transform="translate(0, 80)">
+      <rect width="350" height="200" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      
+      <!-- Row 1 -->
+      <text x="44" y="34" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Ganti Kata Sandi</text>
+      <text x="330" y="34" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94A3B8">›</text>
+      <line x1="16" y1="50" x2="334" y2="50" stroke="#F1F5F9" stroke-width="1"/>
+
+      <!-- Row 2 -->
+      <text x="44" y="84" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Kalkulator &amp; Simulasi IPK</text>
+      <text x="330" y="84" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94A3B8">›</text>
+      <line x1="16" y1="100" x2="334" y2="100" stroke="#F1F5F9" stroke-width="1"/>
+
+      <!-- Row 3 -->
+      <text x="44" y="134" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Buku Panduan Penggunaan</text>
+      <text x="330" y="134" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94A3B8">›</text>
+      <line x1="16" y1="150" x2="334" y2="150" stroke="#F1F5F9" stroke-width="1"/>
+
+      <!-- Row 4 -->
+      <text x="44" y="184" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Panel Kelola Mahasiswa (Admin)</text>
+      <text x="330" y="184" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94A3B8">›</text>
+    </g>
+
+    <!-- Logout Button -->
+    <rect x="0" y="300" width="350" height="48" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+    <text x="175" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#DC2626">🚪 Keluar dari Akun (Logout)</text>
+  </g>
+
+  <!-- Bottom Navigation Bar -->
+  <g id="BottomNav">
+    <rect x="0" y="774" width="390" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <g transform="translate(24, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M9 11l3 3L22 4" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Tugas</text>
+    </g>
+    <g transform="translate(122, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M3 4h18v18H3z" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Jadwal</text>
+    </g>
+    <g transform="translate(220, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Obrolan</text>
+    </g>
+    <g transform="translate(318, 784)">
+      <circle cx="24" cy="14" r="16" fill="#EEF2FF"/>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Profil</text>
+    </g>
+  </g>
+</svg>

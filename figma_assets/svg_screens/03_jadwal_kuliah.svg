@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="390" height="844" rx="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Status Bar -->
+  <g id="StatusBar">
+    <text x="24" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">09:41</text>
+    <g transform="translate(320, 22)">
+      <!-- Signal -->
+      <path d="M0 10 L3 10 L3 14 L0 14 Z M5 7 L8 7 L8 14 L5 14 Z M10 4 L13 4 L13 14 L10 14 Z" fill="#0F172A"/>
+      <!-- Wifi -->
+      <path d="M18 4 A8 8 0 0 1 28 4 M20 7 A5 5 0 0 1 26 7 M23 11 A1.5 1.5 0 1 1 23 11.1" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+      <!-- Battery -->
+      <rect x="34" y="3" width="20" height="11" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="36" y="5" width="13" height="7" rx="1.5" fill="#0F172A"/>
+      <path d="M55 6 L55 10" stroke="#0F172A" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Screen Body -->
+  
+  <!-- Top Switcher -->
+  <g transform="translate(20, 54)">
+    <rect width="350" height="40" rx="12" fill="#F1F5F9"/>
+    <rect x="4" y="4" width="112" height="32" rx="10" fill="#FFFFFF"/>
+    <text x="60" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#4F46E5">📅 Jadwal</text>
+    <text x="175" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">📚 Materi</text>
+    <text x="290" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">📋 Presensi</text>
+  </g>
+
+  <!-- Day Selector -->
+  <g transform="translate(20, 106)">
+    <rect x="0" y="0" width="58" height="32" rx="10" fill="#F1F5F9"/>
+    <text x="29" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#475569">Semua</text>
+    <rect x="66" y="0" width="144" height="32" rx="10" fill="#4F46E5"/>
+    <text x="138" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">✓ Kamis • Hari Ini</text>
+    <rect x="218" y="0" width="58" height="32" rx="10" fill="#F1F5F9"/>
+    <text x="247" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#475569">Jumat</text>
+    <rect x="284" y="0" width="58" height="32" rx="10" fill="#F1F5F9"/>
+    <text x="313" y="20" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#475569">Sabtu</text>
+  </g>
+
+  <!-- Course Card 1: Ongoing -->
+  <g transform="translate(20, 154)">
+    <rect width="350" height="178" rx="18" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="14" y="14" width="56" height="22" rx="6" fill="#EEF2FF"/>
+    <text x="42" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Kamis</text>
+    <text x="78" y="29" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">IF-203 • 3 SKS</text>
+    <rect x="206" y="14" width="130" height="22" rx="6" fill="#D1FAE5"/>
+    <text x="271" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#047857">● BERLANGSUNG</text>
+
+    <text x="14" y="62" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">Augmented &amp; Virtual Reality</text>
+    <text x="14" y="80" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Dosen: Hendi Suhendi, ST., M.Kom.</text>
+
+    <rect x="14" y="94" width="156" height="28" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="92" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">⏰ 10:00 - 12:00 WIB</text>
+    <rect x="178" y="94" width="158" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="257" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">📹 Kuliah Online</text>
+
+    <line x1="14" y1="134" x2="336" y2="134" stroke="#F1F5F9" stroke-width="1"/>
+    <rect x="14" y="142" width="102" height="28" rx="8" fill="#EEF2FF"/>
+    <text x="65" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">⏰ Ingatkan</text>
+    <rect x="122" y="142" width="102" height="28" rx="8" fill="#EFF6FF"/>
+    <text x="173" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#2563EB">📅 Kalender</text>
+    <rect x="230" y="142" width="106" height="28" rx="8" fill="#CCFBF1"/>
+    <text x="283" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0D9488">📂 Materi (7)</text>
+  </g>
+
+  <!-- Course Card 2 -->
+  <g transform="translate(20, 346)">
+    <rect width="350" height="178" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="14" y="14" width="56" height="22" rx="6" fill="#EEF2FF"/>
+    <text x="42" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Kamis</text>
+    <text x="78" y="29" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">IF-024 • 3 SKS</text>
+    <rect x="230" y="14" width="106" height="22" rx="6" fill="#EEF2FF"/>
+    <text x="283" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4338CA">AKAN DATANG</text>
+
+    <text x="14" y="62" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">Pemrograman Mobile II</text>
+    <text x="14" y="80" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748B">Dosen: Sutani, S.T.</text>
+
+    <rect x="14" y="94" width="156" height="28" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="92" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">⏰ 13:00 - 15:30 WIB</text>
+    <rect x="178" y="94" width="158" height="28" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="257" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#92400E">📍 Ruang B 101</text>
+
+    <line x1="14" y1="134" x2="336" y2="134" stroke="#F1F5F9" stroke-width="1"/>
+    <rect x="14" y="142" width="102" height="28" rx="8" fill="#EEF2FF"/>
+    <text x="65" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">⏰ Ingatkan</text>
+    <rect x="122" y="142" width="102" height="28" rx="8" fill="#EFF6FF"/>
+    <text x="173" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#2563EB">📅 Kalender</text>
+    <rect x="230" y="142" width="106" height="28" rx="8" fill="#CCFBF1"/>
+    <text x="283" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0D9488">📂 Materi (6)</text>
+  </g>
+
+  <!-- Bottom Navigation Bar -->
+  <g id="BottomNav">
+    <rect x="0" y="774" width="390" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <g transform="translate(24, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M9 11l3 3L22 4" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Tugas</text>
+    </g>
+    <g transform="translate(122, 784)">
+      <circle cx="24" cy="14" r="16" fill="#EEF2FF"/>
+      <path d="M3 4h18v18H3z" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Jadwal</text>
+    </g>
+    <g transform="translate(220, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Obrolan</text>
+    </g>
+    <g transform="translate(318, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Profil</text>
+    </g>
+  </g>
+</svg>

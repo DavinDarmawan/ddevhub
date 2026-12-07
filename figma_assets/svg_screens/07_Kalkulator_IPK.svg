@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="390" height="844" rx="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Status Bar -->
+  <g id="StatusBar">
+    <text x="24" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">09:41</text>
+    <g transform="translate(320, 22)">
+      <!-- Signal -->
+      <path d="M0 10 L3 10 L3 14 L0 14 Z M5 7 L8 7 L8 14 L5 14 Z M10 4 L13 4 L13 14 L10 14 Z" fill="#0F172A"/>
+      <!-- Wifi -->
+      <path d="M18 4 A8 8 0 0 1 28 4 M20 7 A5 5 0 0 1 26 7 M23 11 A1.5 1.5 0 1 1 23 11.1" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+      <!-- Battery -->
+      <rect x="34" y="3" width="20" height="11" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="36" y="5" width="13" height="7" rx="1.5" fill="#0F172A"/>
+      <path d="M55 6 L55 10" stroke="#0F172A" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Screen Body -->
+  
+  <!-- Appbar -->
+  <rect x="0" y="44" width="390" height="54" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="20" y="77" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0F172A">←</text>
+  <text x="50" y="77" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#0F172A">Kalkulator &amp; Simulasi IPK</text>
+
+  <g transform="translate(20, 114)">
+    <!-- Big Gauge Card -->
+    <rect width="350" height="170" rx="20" fill="url(#darkGrad)"/>
+    <text x="175" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#A5B4FC">ESTIMASI INDEKS PRESTASI KUMULATIF</text>
+    <text x="175" y="80" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#38BDF8">3.82 <tspan font-size="16" fill="#94A3B8">/ 4.00</tspan></text>
+    <rect x="45" y="96" width="260" height="24" rx="12" fill="rgba(56, 189, 248, 0.2)"/>
+    <text x="175" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#38BDF8">Predikat: Dengan Pujian (Cumlaude) 🎓</text>
+
+    <line x1="20" y1="130" x2="330" y2="130" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="58" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">72</text>
+    <text x="58" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#CBD5E1">SKS Lulus</text>
+
+    <text x="175" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">4</text>
+    <text x="175" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#CBD5E1">Semester</text>
+
+    <text x="292" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">275.0</text>
+    <text x="292" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#CBD5E1">Poin Mutu</text>
+
+    <!-- Switcher -->
+    <g transform="translate(0, 184)">
+      <rect width="350" height="38" rx="10" fill="#F1F5F9"/>
+      <rect x="4" y="4" width="168" height="30" rx="8" fill="#FFFFFF"/>
+      <text x="88" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">Riwayat IPS Semester</text>
+      <text x="258" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Simulasi Target Mutu</text>
+    </g>
+
+    <!-- Semester 4 Card -->
+    <g transform="translate(0, 234)">
+      <rect width="350" height="70" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="16" y="32" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0F172A">Semester 4 (Genap 2025/2026)</text>
+      <text x="16" y="52" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">18 SKS • 8 Mata Kuliah</text>
+      <text x="330" y="36" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#4F46E5">3.85</text>
+      <rect x="296" y="44" width="34" height="18" rx="4" fill="#ECFDF5"/>
+      <text x="313" y="57" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#059669">IPS</text>
+    </g>
+
+    <!-- Semester 3 Card -->
+    <g transform="translate(0, 316)">
+      <rect width="350" height="70" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="16" y="32" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0F172A">Semester 3 (Ganjil 2025/2026)</text>
+      <text x="16" y="52" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">20 SKS • 9 Mata Kuliah</text>
+      <text x="330" y="36" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#4F46E5">3.78</text>
+      <rect x="296" y="44" width="34" height="18" rx="4" fill="#ECFDF5"/>
+      <text x="313" y="57" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#059669">IPS</text>
+    </g>
+
+    <!-- Add Semester Button -->
+    <g transform="translate(0, 400)">
+      <rect width="350" height="46" rx="12" fill="#EEF2FF"/>
+      <text x="175" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#4F46E5">+ Tambah Semester Baru</text>
+    </g>
+  </g>
+
+</svg>

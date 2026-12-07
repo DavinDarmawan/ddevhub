@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="390" height="844" rx="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Status Bar -->
+  <g id="StatusBar">
+    <text x="24" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">09:41</text>
+    <g transform="translate(320, 22)">
+      <!-- Signal -->
+      <path d="M0 10 L3 10 L3 14 L0 14 Z M5 7 L8 7 L8 14 L5 14 Z M10 4 L13 4 L13 14 L10 14 Z" fill="#0F172A"/>
+      <!-- Wifi -->
+      <path d="M18 4 A8 8 0 0 1 28 4 M20 7 A5 5 0 0 1 26 7 M23 11 A1.5 1.5 0 1 1 23 11.1" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+      <!-- Battery -->
+      <rect x="34" y="3" width="20" height="11" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="36" y="5" width="13" height="7" rx="1.5" fill="#0F172A"/>
+      <path d="M55 6 L55 10" stroke="#0F172A" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Screen Body -->
+  
+  <!-- Header Bar -->
+  <rect x="0" y="44" width="390" height="68" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="44" cy="78" r="20" fill="url(#primaryGrad)"/>
+  <text x="44" y="84" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">D</text>
+  <text x="74" y="73" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">Halo, Davin Darmawan</text>
+  <text x="74" y="89" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">24552011310 • TIF RP 24A CID</text>
+  <rect x="330" y="60" width="36" height="36" rx="10" fill="#F1F5F9"/>
+  <circle cx="348" cy="78" r="7" stroke="#475569" stroke-width="1.5" fill="none"/>
+  <circle cx="353" cy="73" r="3" fill="#EF4444"/>
+
+  <!-- Content -->
+  <g transform="translate(20, 126)">
+    <!-- Hero Banner -->
+    <rect width="350" height="110" rx="18" fill="url(#primaryGrad)"/>
+    <text x="20" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#E0E7FF">PROGRESS TUGAS KULIAH</text>
+    <text x="20" y="74" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="bold" fill="#FFFFFF">85%</text>
+    <text x="20" y="94" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#C7D2FE">12 Selesai • 2 Perlu Dikerjakan</text>
+    
+    <circle cx="295" cy="55" r="30" stroke="rgba(255,255,255,0.3)" stroke-width="6" fill="none"/>
+    <circle cx="295" cy="55" r="30" stroke="#38BDF8" stroke-width="6" fill="none" stroke-dasharray="140 188"/>
+    <text x="295" y="60" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">12/14</text>
+
+    <!-- GPA Quick Card -->
+    <g transform="translate(0, 124)">
+      <rect width="350" height="64" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect width="4" height="64" rx="2" fill="#10B981"/>
+      <rect x="16" y="14" width="36" height="36" rx="10" fill="#ECFDF5"/>
+      <circle cx="34" cy="32" r="8" fill="#10B981"/>
+      <text x="64" y="30" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Estimasi IPK Kumulatif</text>
+      <text x="64" y="50" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#0F172A">3.82 <tspan font-size="12" fill="#059669" font-weight="bold">(Cumlaude)</tspan></text>
+      <text x="330" y="38" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#94A3B8">›</text>
+    </g>
+
+    <!-- Filter Tabs -->
+    <g transform="translate(0, 202)">
+      <rect width="350" height="38" rx="10" fill="#F1F5F9"/>
+      <rect x="4" y="4" width="112" height="30" rx="8" fill="#FFFFFF"/>
+      <text x="60" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">Perlu Tindakan (2)</text>
+      <text x="175" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Belum Selesai</text>
+      <text x="290" y="24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Selesai (12)</text>
+    </g>
+
+    <!-- Task Card 1 -->
+    <g transform="translate(0, 254)">
+      <rect width="350" height="154" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="14" y="14" width="144" height="22" rx="6" fill="#EEF2FF"/>
+      <text x="86" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Pemrograman Mobile II</text>
+      <rect x="250" y="14" width="86" height="22" rx="6" fill="#FEF3C7"/>
+      <text x="293" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#D97706">⏰ Sisa 2 hari</text>
+      
+      <text x="14" y="60" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0F172A">Tugas SRS &amp; Wireframe Flutter</text>
+      <text x="14" y="78" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Buat dokumen SRS dan rancang wireframe aplikasi mobile pada</text>
+      <text x="14" y="94" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Figma sesuai tema kelompok.</text>
+      
+      <line x1="14" y1="110" x2="336" y2="110" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="14" y="132" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">📅 Batas: 15 Nov, 23:59</text>
+      <text x="336" y="132" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">Detail Tugas →</text>
+    </g>
+
+    <!-- Task Card 2 -->
+    <g transform="translate(0, 420)">
+      <rect width="350" height="154" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="14" y="14" width="134" height="22" rx="6" fill="#EEF2FF"/>
+      <text x="81" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Pemograman Web I</text>
+      <rect x="250" y="14" width="86" height="22" rx="6" fill="#FEF2F2"/>
+      <text x="293" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#DC2626">🔥 Sisa 18 jam</text>
+
+      <text x="14" y="60" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0F172A">Integrasi REST API Backend PHP</text>
+      <text x="14" y="78" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">Implementasikan endpoint CRUD menggunakan PHP PDO dan buat</text>
+      <text x="14" y="94" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">dokumentasi pengujian via Postman.</text>
+
+      <line x1="14" y1="110" x2="336" y2="110" stroke="#F1F5F9" stroke-width="1"/>
+      <text x="14" y="132" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">📅 Batas: 14 Nov, 12:00</text>
+      <text x="336" y="132" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#4F46E5">Detail Tugas →</text>
+    </g>
+  </g>
+
+  <!-- Bottom Navigation Bar -->
+  <g id="BottomNav">
+    <rect x="0" y="774" width="390" height="70" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <g transform="translate(24, 784)">
+      <circle cx="24" cy="14" r="16" fill="#EEF2FF"/>
+      <path d="M9 11l3 3L22 4" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4F46E5">Tugas</text>
+    </g>
+    <g transform="translate(122, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M3 4h18v18H3z" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Jadwal</text>
+    </g>
+    <g transform="translate(220, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Obrolan</text>
+    </g>
+    <g transform="translate(318, 784)">
+      <circle cx="24" cy="14" r="16" fill="transparent"/>
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14, 4) scale(0.85)"/>
+      <text x="24" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#64748B">Profil</text>
+    </g>
+  </g>
+</svg>

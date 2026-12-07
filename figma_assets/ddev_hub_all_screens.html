@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDev Hub - Master UI Screens for Figma</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      padding: 40px 20px 80px;
+    }
+    /* Toolbar / Header */
+    .top-toolbar {
+      max-width: 1400px;
+      margin: 0 auto 36px;
+      background: #1E293B;
+      padding: 24px 32px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #818CF8, #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .instructions-box {
+      font-size: 13px;
+      color: #94A3B8;
+      max-width: 700px;
+      line-height: 1.5;
+    }
+    .instructions-box strong {
+      color: #38BDF8;
+    }
+    .btn-figma {
+      background: #4F46E5;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-figma:hover {
+      background: #4338CA;
+    }
+
+    /* Screen Canvas Grid */
+    .screen-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      max-width: 1700px;
+      margin: 0 auto;
+    }
+    .screen-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .screen-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #CBD5E1;
+      background: #1E293B;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mobile Frame (Standard 390x844 px) */
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      background-color: #F8FAFC;
+      border-radius: 44px;
+      border: 10px solid #1E293B;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px #334155;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: #0F172A;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 44px;
+      padding: 12px 24px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      background: transparent;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Screen Content Scrollable */
+    .screen-content {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 74px; /* Space for bottom nav */
+    }
+    .screen-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 12px 6px;
+      z-index: 20;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748B;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: #4F46E5;
+      font-weight: 800;
+    }
+    .nav-icon-box {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .badge-primary { background: #EEF2FF; color: #4F46E5; }
+    .badge-success { background: #ECFDF5; color: #059669; }
+    .badge-warning { background: #FEF3C7; color: #D97706; }
+    .badge-danger { background: #FEF2F2; color: #DC2626; }
+    .badge-gray { background: #F1F5F9; color: #475569; }
+    .badge-cyan { background: #CCFBF1; color: #0D9488; }
+    .badge-orange { background: #FFF7ED; color: #EA580C; }
+
+    /* Segmented Control Switcher */
+    .segmented-control {
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      display: flex;
+      gap: 4px;
+    }
+    .segment-tab {
+      flex: 1;
+      padding: 7px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .segment-tab.active {
+      background: #FFFFFF;
+      color: #4F46E5;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .segment-tab.active-teal {
+      background: #FFFFFF;
+      color: #0D9488;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .segment-tab.active-green {
+      background: #FFFFFF;
+      color: #10B981;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* Cards */
+    .card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Horizontal Chips */
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .chip.active-primary {
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .chip.active-teal {
+      background: #0D9488;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: #4F46E5; color: #FFFFFF; }
+    .btn-tonal-primary { background: #EEF2FF; color: #4F46E5; }
+    .btn-tonal-teal { background: #CCFBF1; color: #0D9488; }
+    .btn-tonal-green { background: #ECFDF5; color: #059669; }
+    .btn-tonal-blue { background: #EFF6FF; color: #2563EB; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Toolbar with Guidance -->
+  <header class="top-toolbar">
+    <div>
+      <div class="brand-title">
+        <i data-lucide="layout-template" style="color: #818CF8;"></i>
+        DDev Hub • Figma Master UI Kit
+      </div>
+      <p class="instructions-box" style="margin-top: 6px;">
+        Halaman ini dibuat khusus untuk <strong>langsung di-import ke Figma</strong>! Setiap layar berukuran presisi <strong>390 x 844 px</strong> dengan font asli <em>Plus Jakarta Sans</em>, palet warna hex resmi, auto-layout, kartu interaktif, dan data riil mahasiswa Davin Darmawan.
+      </p>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button class="btn-figma" onclick="window.print()">
+        <i data-lucide="printer" style="width: 16px; height: 16px;"></i>
+        Cetak / Simpan PDF
+      </button>
+      <a class="btn-figma" style="background: #10B981;" href="https://www.figma.com/community/plugin/1159128344797053619" target="_blank">
+        <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+        Buka Plugin Figma (html.to.design)
+      </a>
+    </div>
+  </header>
+
+  <!-- Screen Grid -->
+  <main class="screen-grid">
+
+    <!-- ==================== SCREEN 1: SPLASH & LOGIN ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="log-in" style="width: 14px; height: 14px; color: #818CF8;"></i>
+        01 • Login & Splash Screen
+      </div>
+      <div class="mobile-frame" id="screen-login">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content" style="padding: 30px 24px; justify-content: center; text-align: center;">
+          <!-- Logo -->
+          <div style="width: 80px; height: 80px; margin: 0 auto 16px; background: linear-gradient(135deg, #7C3AED, #4F46E5); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);">
+            <i data-lucide="school" style="width: 40px; height: 40px; color: white;"></i>
+          </div>
+          <h1 style="font-size: 26px; font-weight: 800; color: #0F172A; margin-bottom: 4px;">DDev Hub</h1>
+          <p style="font-size: 13px; color: #64748B; margin-bottom: 28px;">Asisten Pintar Akademik & E-Learning UTB</p>
+
+          <!-- Input Fields -->
+          <div style="text-align: left; margin-bottom: 14px;">
+            <label style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; display: block;">NIM Mahasiswa</label>
+            <div style="position: relative;">
+              <input type="text" value="24552011310" style="width: 100%; padding: 13px 14px 13px 40px; border-radius: 12px; border: 1.5px solid #CBD5E1; font-size: 14px; font-weight: 600; background: white; color: #0F172A;" />
+              <i data-lucide="user" style="position: absolute; left: 14px; top: 14px; width: 18px; height: 18px; color: #94A3B8;"></i>
+            </div>
+          </div>
+
+          <div style="text-align: left; margin-bottom: 20px;">
+            <label style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; display: block;">Kata Sandi</label>
+            <div style="position: relative;">
+              <input type="password" value="••••••••" style="width: 100%; padding: 13px 40px 13px 40px; border-radius: 12px; border: 1.5px solid #CBD5E1; font-size: 14px; background: white; color: #0F172A;" />
+              <i data-lucide="lock" style="position: absolute; left: 14px; top: 14px; width: 18px; height: 18px; color: #94A3B8;"></i>
+              <i data-lucide="eye" style="position: absolute; right: 14px; top: 14px; width: 18px; height: 18px; color: #94A3B8;"></i>
+            </div>
+          </div>
+
+          <!-- Remember me & Help -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 12px;">
+            <label style="display: flex; align-items: center; gap: 6px; color: #475569; font-weight: 600;">
+              <input type="checkbox" checked style="accent-color: #4F46E5;" /> Ingat Saya
+            </label>
+            <a href="#" style="color: #4F46E5; text-decoration: none; font-weight: 700;">Lupa Sandi?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button style="width: 100%; padding: 14px; background: linear-gradient(135deg, #4F46E5, #3730A3); color: white; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35); cursor: pointer;">
+            Masuk ke Akun
+          </button>
+
+          <!-- Footer Info -->
+          <div style="margin-top: 36px; padding: 12px; background: #EEF2FF; border-radius: 12px; font-size: 11px; color: #4338CA; line-height: 1.5;">
+            🎓 <strong>Universitas Teknologi Bandung</strong><br>
+            Teknik Informatika • Kelas TIF RP 24A CID
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: BERANDA (TASK TRACKER) ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="home" style="width: 14px; height: 14px; color: #818CF8;"></i>
+        02 • Beranda & Task Tracker
+      </div>
+      <div class="mobile-frame" id="screen-home">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Top Greeting Bar -->
+          <div style="background: white; padding: 12px 20px 16px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <!-- Avatar -->
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #4F46E5, #2563EB); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                D
+              </div>
+              <div>
+                <h2 style="font-size: 15px; font-weight: 800; color: #0F172A;">Davin Darmawan</h2>
+                <p style="font-size: 11px; color: #64748B;">24552011310 • TIF RP 24A CID</p>
+              </div>
+            </div>
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #F1F5F9; display: flex; align-items: center; justify-content: center; color: #475569;">
+              <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <!-- Hero Stats Banner -->
+            <div style="background: linear-gradient(135deg, #4F46E5, #3730A3); border-radius: 18px; padding: 18px; color: white; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 12px; font-weight: 700; opacity: 0.9;">PROGRESS TUGAS KULIAH</span>
+                <span class="badge" style="background: rgba(255,255,255,0.2); color: white;">Semester Ganjil</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                  <div style="font-size: 32px; font-weight: 800;">85%</div>
+                  <div style="font-size: 11px; opacity: 0.85;">12 Selesai • 2 Perlu Dikerjakan</div>
+                </div>
+                <div style="width: 52px; height: 52px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.3); border-top-color: #38BDF8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">
+                  12/14
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick IPK Card -->
+            <div class="card" style="padding: 14px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #10B981;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 38px; height: 38px; border-radius: 10px; background: #ECFDF5; color: #059669; display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="award" style="width: 20px; height: 20px;"></i>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: #64748B; font-weight: 600;">Estimasi IPK Kumulatif</div>
+                  <div style="font-size: 16px; font-weight: 800; color: #0F172A;">3.82 <span style="font-size: 11px; color: #059669; font-weight: 700;">(Cumlaude)</span></div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" style="width: 18px; height: 18px; color: #94A3B8;"></i>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="segmented-control">
+              <div class="segment-tab active">Perlu Tindakan (2)</div>
+              <div class="segment-tab">Belum Selesai</div>
+              <div class="segment-tab">Selesai (12)</div>
+            </div>
+
+            <!-- Task Card 1 -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="badge badge-primary">Pemrograman Mobile II</span>
+                <span class="badge badge-warning">⏰ Sisa 2 hari</span>
+              </div>
+              <h3 style="font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 4px;">Tugas SRS & Wireframe Aplikasi Flutter</h3>
+              <p style="font-size: 12px; color: #64748B; margin-bottom: 10px;">Buat dokumen SRS dan rancang wireframe aplikasi mobile pada Figma sesuai tema.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 10px; font-size: 11px; color: #64748B;">
+                <span>📅 Batas: 15 Nov, 23:59</span>
+                <span style="color: #4F46E5; font-weight: 700;">Detail Tugas →</span>
+              </div>
+            </div>
+
+            <!-- Task Card 2 -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="badge badge-primary">Pemograman Web I</span>
+                <span class="badge badge-danger">🔥 Sisa 18 jam</span>
+              </div>
+              <h3 style="font-size: 14px; font-weight: 800; color: #0F172A; margin-bottom: 4px;">Integrasi REST API Backend PHP</h3>
+              <p style="font-size: 12px; color: #64748B; margin-bottom: 10px;">Implementasikan endpoint CRUD menggunakan PHP PDO dan buat pengujian via Postman.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 10px; font-size: 11px; color: #64748B;">
+                <span>📅 Batas: 14 Nov, 12:00</span>
+                <span style="color: #4F46E5; font-weight: 700;">Detail Tugas →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+          <div class="nav-item active">
+            <div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div>
+            <span>Tugas</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div>
+            <span>Jadwal</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div>
+            <span>Obrolan</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div>
+            <span>Profil</span>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: JADWAL KULIAH ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="calendar" style="width: 14px; height: 14px; color: #818CF8;"></i>
+        03 • Jadwal Kuliah Mingguan
+      </div>
+      <div class="mobile-frame" id="screen-schedule">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Top Switcher: Jadwal | Materi | Presensi -->
+          <div style="background: white; padding: 12px 16px 8px;">
+            <div class="segmented-control">
+              <div class="segment-tab active"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Jadwal</div>
+              <div class="segment-tab"><i data-lucide="book-open" style="width: 14px; height: 14px;"></i> Materi</div>
+              <div class="segment-tab"><i data-lucide="check-check" style="width: 14px; height: 14px;"></i> Presensi</div>
+            </div>
+          </div>
+
+          <!-- Day Filter Chips -->
+          <div style="background: white; border-bottom: 1px solid #E2E8F0;">
+            <div class="chip-scroll">
+              <div class="chip">Semua</div>
+              <div class="chip">Senin</div>
+              <div class="chip">Selasa</div>
+              <div class="chip">Rabu</div>
+              <div class="chip active-primary">Kamis • Hari Ini</div>
+              <div class="chip">Jumat</div>
+              <div class="chip">Sabtu</div>
+            </div>
+          </div>
+
+          <!-- Course Cards List -->
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <!-- Ongoing Course Card -->
+            <div class="card" style="border: 1.5px solid #10B981;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="badge badge-primary">Kamis</span>
+                  <span style="font-size: 11px; color: #64748B;">IF-203 • 3 SKS</span>
+                </div>
+                <span class="badge badge-success">● SEDANG BERLANGSUNG</span>
+              </div>
+              <h3 style="font-size: 15px; font-weight: 800; color: #0F172A; margin-bottom: 2px;">Augmented & Virtual Reality</h3>
+              <p style="font-size: 12px; color: #64748B; margin-bottom: 10px;">Dosen: Hendi Suhendi, ST., M.Kom.</p>
+              
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #1E293B; display: flex; align-items: center; gap: 6px;">
+                  <i data-lucide="clock" style="width: 14px; height: 14px; color: #4F46E5;"></i> 10:00 - 12:00 WIB
+                </div>
+                <div style="flex: 1; background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #1D4ED8; display: flex; align-items: center; gap: 6px;">
+                  <i data-lucide="video" style="width: 14px; height: 14px; color: #2563EB;"></i> Kuliah Online
+                </div>
+              </div>
+
+              <!-- 3 Action Buttons -->
+              <div style="display: flex; gap: 6px; border-top: 1px solid #F1F5F9; padding-top: 10px;">
+                <button class="btn btn-tonal-primary" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="bell-ring" style="width: 13px; height: 13px;"></i> Ingatkan
+                </button>
+                <button class="btn btn-tonal-blue" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="calendar-plus" style="width: 13px; height: 13px;"></i> Kalender
+                </button>
+                <button class="btn btn-tonal-teal" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="folder-open" style="width: 13px; height: 13px;"></i> Materi
+                </button>
+              </div>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="badge badge-primary">Kamis</span>
+                  <span style="font-size: 11px; color: #64748B;">IF-024 • 3 SKS</span>
+                </div>
+                <span class="badge badge-primary">AKAN DATANG</span>
+              </div>
+              <h3 style="font-size: 15px; font-weight: 800; color: #0F172A; margin-bottom: 2px;">Pemrograman Mobile II</h3>
+              <p style="font-size: 12px; color: #64748B; margin-bottom: 10px;">Dosen: Sutani, S.T.</p>
+              
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #1E293B; display: flex; align-items: center; gap: 6px;">
+                  <i data-lucide="clock" style="width: 14px; height: 14px; color: #4F46E5;"></i> 13:00 - 15:30 WIB
+                </div>
+                <div style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #92400E; display: flex; align-items: center; gap: 6px;">
+                  <i data-lucide="map-pin" style="width: 14px; height: 14px; color: #D97706;"></i> Ruang B 101
+                </div>
+              </div>
+
+              <!-- 3 Action Buttons -->
+              <div style="display: flex; gap: 6px; border-top: 1px solid #F1F5F9; padding-top: 10px;">
+                <button class="btn btn-tonal-primary" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="bell-ring" style="width: 13px; height: 13px;"></i> Ingatkan
+                </button>
+                <button class="btn btn-tonal-blue" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="calendar-plus" style="width: 13px; height: 13px;"></i> Kalender
+                </button>
+                <button class="btn btn-tonal-teal" style="flex: 1; padding: 6px; font-size: 11px;">
+                  <i data-lucide="folder-open" style="width: 13px; height: 13px;"></i> Materi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div><span>Tugas</span></div>
+          <div class="nav-item active"><div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div><span>Jadwal</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div><span>Obrolan</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div><span>Profil</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: MATERI KULIAH ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="book-open" style="width: 14px; height: 14px; color: #14B8A6;"></i>
+        04 • Tab Materi Kuliah (53 Modul Dosen)
+      </div>
+      <div class="mobile-frame" id="screen-materials">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Top Switcher with MATERI active -->
+          <div style="background: white; padding: 12px 16px 8px;">
+            <div class="segmented-control">
+              <div class="segment-tab"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Jadwal</div>
+              <div class="segment-tab active-teal"><i data-lucide="book-open" style="width: 14px; height: 14px;"></i> Materi</div>
+              <div class="segment-tab"><i data-lucide="check-check" style="width: 14px; height: 14px;"></i> Presensi</div>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div style="background: white; padding: 8px 16px 10px;">
+            <div style="position: relative;">
+              <input type="text" placeholder="Cari materi, modul, atau mata kuliah..." style="width: 100%; padding: 10px 14px 10px 38px; border-radius: 12px; border: 1px solid #E2E8F0; background: #F8FAFC; font-size: 12px;" />
+              <i data-lucide="search" style="position: absolute; left: 12px; top: 11px; width: 16px; height: 16px; color: #94A3B8;"></i>
+            </div>
+          </div>
+
+          <!-- Course Filter Chips -->
+          <div style="background: white; border-bottom: 1px solid #E2E8F0;">
+            <div class="chip-scroll">
+              <div class="chip active-teal">Semua (53)</div>
+              <div class="chip">Augmented & VR</div>
+              <div class="chip">Pemrograman Web I</div>
+              <div class="chip">Mobile II</div>
+              <div class="chip">AI</div>
+              <div class="chip">Mikroprosesor</div>
+            </div>
+          </div>
+
+          <!-- Counter Banner -->
+          <div style="padding: 10px 16px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="folder-git-2" style="width: 16px; height: 16px; color: #0D9488;"></i>
+            Menampilkan 53 dari 53 materi dosen
+          </div>
+
+          <!-- Materials Cards -->
+          <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;">
+            <!-- Material 1: PDF -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="badge badge-gray">Augmented & Virtual Reality</span>
+                <span class="badge badge-danger"><i data-lucide="file-text" style="width: 12px; height: 12px;"></i> PDF</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px;">
+                <span class="badge badge-primary">Sesi 1</span>
+                <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.4;">Pengantar, Konsep Dasar, dan Ekosistem AR</h4>
+              </div>
+              <p style="font-size: 11px; color: #64748B; margin-bottom: 10px;">Pengenalan platform Unity, SDK AR Foundation, dan spesifikasi perangkat pengujian.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 8px;">
+                <span style="font-size: 11px; color: #64748B;">👤 Hendi Suhendi, ST., M.Kom.</span>
+                <button class="btn btn-tonal-primary" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="download" style="width: 13px; height: 13px;"></i> Buka Materi
+                </button>
+              </div>
+            </div>
+
+            <!-- Material 2: PPTX -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="badge badge-gray">Sistem Informasi Enterprise</span>
+                <span class="badge badge-orange"><i data-lucide="presentation" style="width: 12px; height: 12px;"></i> PPTX</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px;">
+                <span class="badge badge-primary">Sesi 3</span>
+                <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.4;">Proses Bisnis dan Alur Kerja Enterprise</h4>
+              </div>
+              <p style="font-size: 11px; color: #64748B; margin-bottom: 10px;">Slide presentasi pemodelan alur kerja sistem enterprise dan ERP integration.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 8px;">
+                <span style="font-size: 11px; color: #64748B;">👤 Dede Sulaeman</span>
+                <button class="btn btn-tonal-primary" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="download" style="width: 13px; height: 13px;"></i> Buka Materi
+                </button>
+              </div>
+            </div>
+
+            <!-- Material 3: External Link (Google Drive / Figma) -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="badge badge-gray">Desain Kreatif Aplikasi & Game</span>
+                <span class="badge badge-success"><i data-lucide="link" style="width: 12px; height: 12px;"></i> LINK</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px;">
+                <span class="badge badge-primary">Sesi 4</span>
+                <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.4;">Dasar UI dan UX dengan Figma</h4>
+              </div>
+              <p style="font-size: 11px; color: #64748B; margin-bottom: 10px;">Google Drive share link modul desain antarmuka, component system, dan prototyping.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 8px;">
+                <span style="font-size: 11px; color: #64748B;">👤 Syarif Hidayat, S.Kom.</span>
+                <button class="btn btn-tonal-green" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="external-link" style="width: 13px; height: 13px;"></i> Buka Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div><span>Tugas</span></div>
+          <div class="nav-item active"><div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div><span>Jadwal</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div><span>Obrolan</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div><span>Profil</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 5: REKAP PRESENSI ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="check-check" style="width: 14px; height: 14px; color: #10B981;"></i>
+        05 • Tab Rekap Presensi & Batas UAS
+      </div>
+      <div class="mobile-frame" id="screen-attendance">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Top Switcher with PRESENSI active -->
+          <div style="background: white; padding: 12px 16px 8px;">
+            <div class="segmented-control">
+              <div class="segment-tab"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Jadwal</div>
+              <div class="segment-tab"><i data-lucide="book-open" style="width: 14px; height: 14px;"></i> Materi</div>
+              <div class="segment-tab active-green"><i data-lucide="check-check" style="width: 14px; height: 14px;"></i> Presensi</div>
+            </div>
+          </div>
+
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <!-- Overall Stats Banner -->
+            <div style="background: linear-gradient(135deg, #059669, #047857); border-radius: 18px; padding: 18px; color: white; box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 12px; font-weight: 700; opacity: 0.9;">REKAP KEHADIRAN SEMESTER</span>
+                <span class="badge" style="background: rgba(255,255,255,0.25); color: white;">8 Mata Kuliah</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 28px; font-weight: 800;">94.2%</div>
+                  <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">🟢 Aman Mengikuti UAS (Batas ≥ 75%)</div>
+                </div>
+                <div style="background: white; color: #047857; padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 800;">
+                  49 Hadir / 52 Sesi
+                </div>
+              </div>
+            </div>
+
+            <!-- Attendance Course Card 1 -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 14px; font-weight: 800; color: #0F172A;">Augmented & Virtual Reality</h3>
+                <span class="badge badge-success">100% Hadir</span>
+              </div>
+              <div style="font-size: 11px; color: #64748B; margin-bottom: 12px;">7 Hadir • 0 Alpa • 0 Sakit • 0 Izin</div>
+
+              <!-- 16-Meeting Matrix Grid -->
+              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; text-align: center; font-size: 10px; font-weight: 700;">
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">1<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">2<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">3<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">4<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">5<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">6<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">7<br>✓</div>
+                <div style="background: #FEF2F2; color: #DC2626; padding: 6px 2px; border-radius: 6px;">UTS<br>✕</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; text-align: center; font-size: 10px; font-weight: 700; margin-top: 4px;">
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">9<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">10<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">11<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">12<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">13<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">14<br>-</div>
+                <div style="background: #F1F5F9; color: #94A3B8; padding: 6px 2px; border-radius: 6px;">15<br>-</div>
+                <div style="background: #FEF2F2; color: #DC2626; padding: 6px 2px; border-radius: 6px;">UAS<br>✕</div>
+              </div>
+            </div>
+
+            <!-- Attendance Course Card 2 -->
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h3 style="font-size: 14px; font-weight: 800; color: #0F172A;">Pemograman Web I</h3>
+                <span class="badge badge-success">100% Hadir</span>
+              </div>
+              <div style="font-size: 11px; color: #64748B; margin-bottom: 12px;">7 Hadir • 0 Alpa • 0 Sakit • 0 Izin</div>
+
+              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; text-align: center; font-size: 10px; font-weight: 700;">
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">1<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">2<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">3<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">4<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">5<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">6<br>✓</div>
+                <div style="background: #ECFDF5; color: #059669; padding: 6px 2px; border-radius: 6px;">7<br>✓</div>
+                <div style="background: #FEF2F2; color: #DC2626; padding: 6px 2px; border-radius: 6px;">UTS<br>✕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div><span>Tugas</span></div>
+          <div class="nav-item active"><div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div><span>Jadwal</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div><span>Obrolan</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div><span>Profil</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 6: KALKULATOR IPK ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="award" style="width: 14px; height: 14px; color: #F59E0B;"></i>
+        06 • Kalkulator & Simulasi IPK
+      </div>
+      <div class="mobile-frame" id="screen-gpa">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Appbar -->
+          <div style="background: white; padding: 12px 18px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; gap: 12px;">
+            <i data-lucide="arrow-left" style="width: 20px; height: 20px; color: #0F172A;"></i>
+            <h2 style="font-size: 16px; font-weight: 800; color: #0F172A;">Kalkulator & Simulasi IPK</h2>
+          </div>
+
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+            <!-- Big Cumulative Gauge -->
+            <div style="background: linear-gradient(135deg, #1E1B4B, #312E81); border-radius: 20px; padding: 22px; color: white; text-align: center; box-shadow: 0 10px 25px rgba(30, 27, 75, 0.4);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.8; letter-spacing: 0.5px;">ESTIMASI INDEKS PRESTASI KUMULATIF</span>
+              <div style="font-size: 44px; font-weight: 800; margin: 6px 0; color: #38BDF8;">3.82 <span style="font-size: 16px; color: #94A3B8; font-weight: 600;">/ 4.00</span></div>
+              <div style="display: inline-block; background: rgba(56, 189, 248, 0.2); color: #38BDF8; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;">
+                Predikat Kelulusan: Dengan Pujian (Cumlaude) 🎓
+              </div>
+              <div style="display: flex; justify-content: space-around; margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px;">
+                <div><div style="font-size: 16px; font-weight: 800;">72</div><div style="font-size: 10px; opacity: 0.7;">Total SKS Lulus</div></div>
+                <div><div style="font-size: 16px; font-weight: 800;">4</div><div style="font-size: 10px; opacity: 0.7;">Semester Ditempuh</div></div>
+                <div><div style="font-size: 16px; font-weight: 800;">275.0</div><div style="font-size: 10px; opacity: 0.7;">Total Poin Mutu</div></div>
+              </div>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="segmented-control">
+              <div class="segment-tab active">Riwayat IPS Semester</div>
+              <div class="segment-tab">Simulasi Nilai Target</div>
+            </div>
+
+            <!-- Semester History Item 1 -->
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 800; color: #0F172A;">Semester 4 (Genap 2025/2026)</h4>
+                <p style="font-size: 11px; color: #64748B;">18 SKS • 8 Mata Kuliah</p>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 16px; font-weight: 800; color: #4F46E5;">3.85</div>
+                <span class="badge badge-success">IPS</span>
+              </div>
+            </div>
+
+            <!-- Semester History Item 2 -->
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="font-size: 14px; font-weight: 800; color: #0F172A;">Semester 3 (Ganjil 2025/2026)</h4>
+                <p style="font-size: 11px; color: #64748B;">20 SKS • 9 Mata Kuliah</p>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 16px; font-weight: 800; color: #4F46E5;">3.78</div>
+                <span class="badge badge-success">IPS</span>
+              </div>
+            </div>
+
+            <!-- Add Semester Button -->
+            <button class="btn btn-tonal-primary" style="width: 100%; padding: 12px;">
+              <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i> Tambah Semester Baru
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 7: OBROLAN KAMPUS ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="message-square" style="width: 14px; height: 14px; color: #60A5FA;"></i>
+        07 • Obrolan Mahasiswa (Chat)
+      </div>
+      <div class="mobile-frame" id="screen-chat">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Chat Header -->
+          <div style="background: white; padding: 12px 18px 14px; border-bottom: 1px solid #E2E8F0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h2 style="font-size: 18px; font-weight: 800; color: #0F172A;">Obrolan Kampus</h2>
+              <div style="width: 34px; height: 34px; border-radius: 10px; background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+              </div>
+            </div>
+            <!-- Search -->
+            <div style="position: relative;">
+              <input type="text" placeholder="Cari percakapan atau mahasiswa..." style="width: 100%; padding: 9px 14px 9px 36px; border-radius: 10px; border: 1px solid #E2E8F0; background: #F8FAFC; font-size: 12px;" />
+              <i data-lucide="search" style="position: absolute; left: 12px; top: 10px; width: 14px; height: 14px; color: #94A3B8;"></i>
+            </div>
+          </div>
+
+          <!-- Chat List Items -->
+          <div style="background: white; flex: 1;">
+            <!-- Chat Item 1 (Admin/Dosen) -->
+            <div style="padding: 14px 18px; border-bottom: 1px solid #F1F5F9; display: flex; gap: 12px; align-items: center;">
+              <div style="position: relative;">
+                <div style="width: 46px; height: 46px; border-radius: 50%; background: #4F46E5; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">
+                  S
+                </div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; background: #10B981; border: 2px solid white; border-radius: 50%;"></div>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                  <h4 style="font-size: 14px; font-weight: 800; color: #0F172A;">Syarif Hidayat, S.Kom. <span class="badge badge-primary" style="font-size: 9px;">Dosen</span></h4>
+                  <span style="font-size: 11px; color: #94A3B8;">09:12</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;">
+                  Materi pertemuan 4 sudah saya unggah ya Davin...
+                </p>
+              </div>
+              <div style="width: 18px; height: 18px; border-radius: 50%; background: #4F46E5; color: white; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;">
+                1
+              </div>
+            </div>
+
+            <!-- Chat Item 2 (Mahasiswa) -->
+            <div style="padding: 14px 18px; border-bottom: 1px solid #F1F5F9; display: flex; gap: 12px; align-items: center;">
+              <div style="position: relative;">
+                <div style="width: 46px; height: 46px; border-radius: 50%; background: #0D9488; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">
+                  A
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                  <h4 style="font-size: 14px; font-weight: 700; color: #0F172A;">Ahmad Fauzi</h4>
+                  <span style="font-size: 11px; color: #94A3B8;">Kemarin</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B;">Vin, tugas mobile kelompok kita nanti dibagi gimana?</p>
+              </div>
+            </div>
+
+            <!-- Chat Item 3 (Grup Kelas) -->
+            <div style="padding: 14px 18px; border-bottom: 1px solid #F1F5F9; display: flex; gap: 12px; align-items: center;">
+              <div style="position: relative;">
+                <div style="width: 46px; height: 46px; border-radius: 50%; background: #7C3AED; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">
+                  <i data-lucide="users" style="width: 22px; height: 22px;"></i>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                  <h4 style="font-size: 14px; font-weight: 700; color: #0F172A;">TIF RP 24A CID UTB</h4>
+                  <span style="font-size: 11px; color: #94A3B8;">11 Nov</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B;">Deni: Link zoom kuliah web hari ini sudah aktif.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div><span>Tugas</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div><span>Jadwal</span></div>
+          <div class="nav-item active"><div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div><span>Obrolan</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div><span>Profil</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 8: PROFIL MAHASISWA ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="user" style="width: 14px; height: 14px; color: #A855F7;"></i>
+        08 • Profil & Pengaturan Akun
+      </div>
+      <div class="mobile-frame" id="screen-profile">
+        <div class="status-bar" style="background: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content">
+          <!-- Profile Header -->
+          <div style="background: white; padding: 24px 20px 20px; text-align: center; border-bottom: 1px solid #E2E8F0;">
+            <!-- Avatar with Upload Camera Badge -->
+            <div style="position: relative; width: 88px; height: 88px; margin: 0 auto 12px;">
+              <div style="width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg, #4F46E5, #2563EB); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 36px; border: 3px solid #EEF2FF; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+                D
+              </div>
+              <div style="position: absolute; bottom: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; background: #4F46E5; color: white; display: flex; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+                <i data-lucide="camera" style="width: 14px; height: 14px;"></i>
+              </div>
+            </div>
+
+            <h2 style="font-size: 17px; font-weight: 800; color: #0F172A; margin-bottom: 2px;">Davin Darmawan</h2>
+            <p style="font-size: 12px; color: #64748B; margin-bottom: 12px;">NIM: 24552011310 • <span class="badge badge-primary">Admin Sistem</span></p>
+
+            <button class="btn btn-tonal-primary" style="padding: 6px 14px; font-size: 11px; margin: 0 auto;">
+              <i data-lucide="edit-3" style="width: 13px; height: 13px;"></i> Edit Kelas & Biodata
+            </button>
+          </div>
+
+          <!-- Settings List -->
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+            <!-- E-Learning Sync Card -->
+            <div class="card" style="background: #F0FDF4; border-color: #BBF7D0; display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="refresh-cw" style="width: 18px; height: 18px;"></i>
+                </div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 800; color: #166534;">Sesi E-Learning Aktif</div>
+                  <div style="font-size: 11px; color: #15803D;">Auto-Sync Otomatis Berjalan</div>
+                </div>
+              </div>
+              <button class="btn" style="background: #16A34A; color: white; padding: 6px 10px; font-size: 11px;">
+                Perbarui
+              </button>
+            </div>
+
+            <!-- Menu Rows -->
+            <div class="card" style="padding: 6px 0;">
+              <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F1F5F9;">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1E293B;">
+                  <i data-lucide="lock" style="width: 16px; height: 16px; color: #64748B;"></i> Ganti Kata Sandi
+                </div>
+                <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: #CBD5E1;"></i>
+              </div>
+
+              <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F1F5F9;">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1E293B;">
+                  <i data-lucide="calculator" style="width: 16px; height: 16px; color: #64748B;"></i> Kalkulator & Simulasi IPK
+                </div>
+                <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: #CBD5E1;"></i>
+              </div>
+
+              <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F1F5F9;">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1E293B;">
+                  <i data-lucide="book-open" style="width: 16px; height: 16px; color: #64748B;"></i> Buku Panduan Penggunaan
+                </div>
+                <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: #CBD5E1;"></i>
+              </div>
+
+              <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #1E293B;">
+                  <i data-lucide="shield-alert" style="width: 16px; height: 16px; color: #64748B;"></i> Panel Kelola Mahasiswa (Admin)
+                </div>
+                <i data-lucide="chevron-right" style="width: 16px; height: 16px; color: #CBD5E1;"></i>
+              </div>
+            </div>
+
+            <!-- Logout Button -->
+            <button class="btn" style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; width: 100%; padding: 12px;">
+              <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Keluar dari Akun (Logout)
+            </button>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="check-square" style="width: 20px; height: 20px;"></i></div><span>Tugas</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div><span>Jadwal</span></div>
+          <div class="nav-item"><div class="nav-icon-box"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></div><span>Obrolan</span></div>
+          <div class="nav-item active"><div class="nav-icon-box"><i data-lucide="user" style="width: 20px; height: 20px;"></i></div><span>Profil</span></div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 9: MODAL BOTTOM SHEET MATERI ==================== -->
+    <div class="screen-wrapper">
+      <div class="screen-label">
+        <i data-lucide="panel-bottom" style="width: 14px; height: 14px; color: #0D9488;"></i>
+        09 • Modal Sheet Materi Perkuliahan
+      </div>
+      <div class="mobile-frame" id="screen-bottom-sheet" style="background: rgba(15, 23, 42, 0.6); justify-content: flex-end;">
+        <div class="status-bar" style="color: white;">
+          <span>09:41</span>
+          <div class="status-icons">
+            <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+            <i data-lucide="battery-charging" style="width: 16px; height: 16px;"></i>
+          </div>
+        </div>
+
+        <!-- Bottom Sheet Container -->
+        <div style="background: #F8FAFC; border-radius: 24px 24px 0 0; padding: 12px 18px 24px; max-height: 720px; display: flex; flex-direction: column;">
+          <!-- Drag Handle -->
+          <div style="width: 40px; height: 4px; background: #CBD5E1; border-radius: 2px; margin: 4px auto 14px;"></div>
+          
+          <!-- Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="folder-shared" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div>
+                <h3 style="font-size: 15px; font-weight: 800; color: #0F172A;">Augmented & Virtual Reality</h3>
+                <p style="font-size: 11px; color: #64748B;">7 Materi & Modul Perkuliahan</p>
+              </div>
+            </div>
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; color: #64748B;">
+              <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+            </div>
+          </div>
+
+          <!-- Modules List -->
+          <div style="display: flex; flex-direction: column; gap: 10px; overflow-y: auto;">
+            <div class="card" style="padding: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="badge badge-primary">Pertemuan 1</span>
+                <span class="badge badge-orange">PPT</span>
+              </div>
+              <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Pengantar, Konsep Dasar, dan Ekosistem AR</h4>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; color: #64748B;">Dosen: Hendi Suhendi</span>
+                <button class="btn btn-tonal-primary" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="download" style="width: 12px; height: 12px;"></i> Buka Materi
+                </button>
+              </div>
+            </div>
+
+            <div class="card" style="padding: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="badge badge-primary">Pertemuan 2</span>
+                <span class="badge badge-danger">PDF</span>
+              </div>
+              <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">PENGENALAN PLATFORM REAL TIME UNITY</h4>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; color: #64748B;">Dosen: Hendi Suhendi</span>
+                <button class="btn btn-tonal-primary" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="download" style="width: 12px; height: 12px;"></i> Buka Materi
+                </button>
+              </div>
+            </div>
+
+            <div class="card" style="padding: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="badge badge-primary">Pertemuan 3</span>
+                <span class="badge badge-danger">PDF</span>
+              </div>
+              <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">PENGENALAN C# DI UNITY</h4>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; color: #64748B;">Dosen: Hendi Suhendi</span>
+                <button class="btn btn-tonal-primary" style="padding: 6px 12px; font-size: 11px;">
+                  <i data-lucide="download" style="width: 12px; height: 12px;"></i> Buka Materi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

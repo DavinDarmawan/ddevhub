@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="390" height="844" rx="40" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Status Bar -->
+  <g id="StatusBar">
+    <text x="24" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">09:41</text>
+    <g transform="translate(320, 22)">
+      <!-- Signal -->
+      <path d="M0 10 L3 10 L3 14 L0 14 Z M5 7 L8 7 L8 14 L5 14 Z M10 4 L13 4 L13 14 L10 14 Z" fill="#0F172A"/>
+      <!-- Wifi -->
+      <path d="M18 4 A8 8 0 0 1 28 4 M20 7 A5 5 0 0 1 26 7 M23 11 A1.5 1.5 0 1 1 23 11.1" stroke="#0F172A" stroke-width="1.5" fill="none"/>
+      <!-- Battery -->
+      <rect x="34" y="3" width="20" height="11" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+      <rect x="36" y="5" width="13" height="7" rx="1.5" fill="#0F172A"/>
+      <path d="M55 6 L55 10" stroke="#0F172A" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Screen Body -->
+  
+  <!-- Logo Box -->
+  <g transform="translate(155, 120)">
+    <rect width="80" height="80" rx="22" fill="url(#purpleGrad)"/>
+    <path d="M40 22 L18 34 L40 46 L62 34 Z M26 42 L26 54 Q40 62 54 54 L54 42" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="195" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">DDev Hub</text>
+  <text x="195" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748B">Asisten Pintar Akademik &amp; E-Learning UTB</text>
+
+  <!-- Input Form -->
+  <g transform="translate(24, 290)">
+    <!-- NIM -->
+    <text x="0" y="14" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#334155">NIM Mahasiswa</text>
+    <rect x="0" y="24" width="342" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="22" cy="48" r="7" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+    <path d="M12 58 Q22 52 32 58" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+    <text x="44" y="53" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0F172A">24552011310</text>
+
+    <!-- Password -->
+    <text x="0" y="98" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#334155">Kata Sandi</text>
+    <rect x="0" y="108" width="342" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="16" y="126" width="14" height="12" rx="2" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+    <path d="M19 126 V122 A4 4 0 0 1 27 122 V126" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+    <text x="44" y="138" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#0F172A">••••••••</text>
+
+    <!-- Remember & Forgot -->
+    <rect x="0" y="174" width="16" height="16" rx="4" fill="#4F46E5"/>
+    <path d="M4 182 L7 185 L12 178" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+    <text x="24" y="186" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Ingat Saya</text>
+    <text x="342" y="186" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#4F46E5">Lupa Sandi?</text>
+
+    <!-- Login Button -->
+    <rect x="0" y="214" width="342" height="50" rx="14" fill="url(#primaryGrad)"/>
+    <text x="171" y="245" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">Masuk ke Akun</text>
+
+    <!-- Footer Card -->
+    <rect x="0" y="294" width="342" height="60" rx="12" fill="#EEF2FF"/>
+    <text x="171" y="318" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#4338CA">Universitas Teknologi Bandung</text>
+    <text x="171" y="336" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4338CA">Teknik Informatika • Kelas TIF RP 24A CID</text>
+  </g>
+
+</svg>
