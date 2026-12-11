@@ -50,21 +50,21 @@ DDev Hub mengintegrasikan seluruh ekosistem perkuliahan ke dalam satu genggaman 
 ## 🚀 Fitur Unggulan (*Key Features*)
 
 ### 1. 🎯 Pemantau Tugas Pintar (*Smart Task Tracker*)
-* **Sinkronisasi Otomatis E-Learning:** Mengambil data tugas aktif dari portal kampus secara langsung.
-* **Filter Pintar:** Kategori *Perlu Tindakan (Deadline Dekat)*, *Belum Dikerjakan*, dan *Selesai*.
+* **Sinkronisasi Paralel E-Learning Cepat:** Menarik data tugas, jadwal, dan materi kuliah secara paralel (`Future.wait`) dengan batas waktu (*HTTP Timeout 10 detik*), memangkas waktu sinkronisasi menjadi hanya beberapa detik.
+* **Filter Pintar:** Kategori *Perlu Tindakan (Deadline Dekat)*, *Belum Dikerjakan*, *Terlewat*, dan *Selesai*.
 * **Hitung Mundur Akurat:** Menghitung sisa hari, jam, dan menit batas pengumpulan tugas.
 * **1-Tap Sync Google Calendar:** Memasukkan jadwal tugas langsung ke aplikasi Google Calendar di smartphone dengan sekali klik.
 
-### 2. 🔔 Notifikasi Lokal Tanpa Internet (*Heads-Up Local Reminder*)
-* Sistem alarm otomatis menjadwalkan notifikasi HP pada **H-1 hari, H-3 jam, dan H-1 jam** sebelum tugas berakhir.
-* Notifikasi suara dan getar tetap berdering meskipun aplikasi sedang ditutup atau minim sinyal internet.
+### 2. 🔔 Pengingat Deadline & Notifikasi Latar Belakang
+* Sistem penjadwalan otomatis berjalan senyap di latar belakang (tanpa memenuhi tampilan Profil) untuk menjadwalkan notifikasi HP pada **H-1 hari, H-3 jam, dan H-1 jam** sebelum batas pengumpulan tugas berakhir.
+* Notifikasi *heads-up* (suara & getar) tetap aktif untuk peringatan deadline maupun pesan obrolan masuk.
 
-### 3. 📅 Jadwal Kuliah Mingguan & Informasi Dosen
-* Kalender interaktif perkuliahan per hari (Senin s.d. Sabtu).
-* Menampilkan detail jam perkuliahan, kode ruangan, dan nama dosen pengampu.
+### 3. 📅 Jadwal Kuliah Mingguan & Rekap Presensi
+* Kalender interaktif perkuliahan per hari (Senin s.d. Sabtu) lengkap dengan jam kuliah, ruangan, dan dosen pengampu.
+* Pengingat jadwal masuk kuliah otomatis dan rekap kehadiran mahasiswa.
 
 ### 4. 📊 Kalkulator & Simulasi IPK Berstandar Resmi UTB
-* **Tarik Otomatis Mata Kuliah Aktif:** Langsung menyinkronkan mata kuliah semester berjalan ke dalam daftar simulasi tanpa input manual.
+* **Tarik Otomatis Mata Kuliah Aktif:** Langsung menyinkronkan mata kuliah yang sedang diambil di semester berjalan ke dalam daftar simulasi (*zero dummy data*).
 * **Standar Konversi Nilai Resmi UTB:**
   * **A** (4.00) — Amat Baik
   * **AB** (3.50) — Antara Baik dan Sangat Baik
@@ -73,19 +73,20 @@ DDev Hub mengintegrasikan seluruh ekosistem perkuliahan ke dalam satu genggaman 
   * **C** (2.00) — Cukup
   * **D** (1.00) — Hampir Cukup
   * **E** (0.00) — Kurang / Gagal
-* **Proyeksi IPK Baru:** Menghitung estimasi IPS dan dampaknya terhadap predikat kelulusan (*Cum Laude*).
+* **Proyeksi IPK Baru:** Menghitung estimasi IPS, total SKS, dan dampaknya terhadap predikat kelulusan (*Cum Laude*), serta dapat langsung disimpan ke riwayat semester.
 
 ### 5. 💬 Obrolan Kampus Terbuka & Pesan Pribadi (*Real-time Chat*)
-* **Ruang Diskusi Komunitas:** Forum terbuka seluruh mahasiswa UTB.
-* **Direct Message (DM):** Komunikasi langsung mahasiswa dengan admin pengembang.
-* Didukung teknologi **WebSockets** sehingga pesan terkirim dan diterima secara instan (*millisecond latency*).
+* **Ruang Diskusi Komunitas & DM:** Forum terbuka seluruh mahasiswa UTB serta pesan pribadi langsung (*Direct Message*) dengan admin pengembang.
+* **Tampilan Pesan Terbaru:** Menggunakan `ListView(reverse: true)` sehingga pesan terbaru selalu berada di bawah, mendukung *scroll* bebas ke atas/bawah, dan dilengkapi tombol lompat cepat ke pesan terbaru (`[↓]`).
+* **Notifikasi Pesan Masuk:** Didukung **Supabase Realtime (WebSockets)** dan notifikasi *heads-up* saat ada pesan baru.
 
 ### 6. 📚 Repositori Modul & Materi Kuliah
-* Arsip slide PPT, modul dokumen, dan PDF perkuliahan yang tersusun rapi per nomor pertemuan.
+* Arsip slide PPT, modul dokumen, dan PDF perkuliahan yang tersusun rapi per nomor pertemuan serta dapat dibuka langsung di HP.
 
-### 7. 🛡️ Keamanan Akun Mahasiswa
-* Validasi NIM unik untuk setiap akun mahasiswa.
-* Kebijakan keamanan kata sandi terpisah dari password E-Learning kampus untuk menjaga integritas privasi akun universitas.
+### 7. 🛡️ Keamanan & Registrasi Mandiri Mahasiswa
+* **Mode Masuk & Daftar Baru:** Mahasiswa baru dapat langsung mendaftar secara mandiri menggunakan Nama Lengkap, NIM unik, dan Kelas (contoh: `TIF RP 24A CID`).
+* **Peringatan Keamanan Sandi:** Sistem mewajibkan kata sandi akun DDev Hub **berbeda** dengan password akun E-Learning UTB demi keamanan privasi mahasiswa.
+* **Proteksi API Key:** Kunci akses Supabase dikelola melalui `--dart-define` sehingga bebas dari kebocoran *secret key* di repositori publik.
 
 ---
 
@@ -188,8 +189,8 @@ utb-tracker-mobile/
 
 ### 2. Kloning Repositori (*Clone Repository*)
 ```bash
-git clone https://github.com/USERNAME_ANDA/utb-tracker-mobile.git
-cd utb-tracker-mobile
+git clone https://github.com/DavinDarmawan/ddevhub.git
+cd ddevhub
 ```
 
 ### 3. Pasang Dependencies
@@ -199,12 +200,12 @@ flutter pub get
 
 ### 4. Jalankan Aplikasi
 ```bash
-flutter run
+flutter run --dart-define=SUPABASE_ANON_KEY=YOUR_SUPABASE_KEY
 ```
 
 ### 5. Kompilasi Installer APK (*Build Release APK*)
 ```bash
-flutter build apk --release
+flutter build apk --release --dart-define=SUPABASE_ANON_KEY=YOUR_SUPABASE_KEY
 ```
 *File APK siap install akan berada di folder: `build/app/outputs/flutter-apk/app-release.apk`*
 

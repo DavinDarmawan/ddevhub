@@ -113,88 +113,90 @@ class UtbSyncService {
         }
       }
 
-      // 2. Ambil seluruh tugas untuk setiap mata kuliah unik mahasiswa
+      // 2. Ambil seluruh tugas untuk setiap mata kuliah unik mahasiswa secara PARALEL
       final Map<int, Map<String, dynamic>> uniqueTasksMap = {};
       final now = DateTime.now();
 
-      for (final entry in uniqueCoursesMap.entries) {
-        final csid = entry.key;
-        final c = entry.value;
-        final courseName = c['course_name'] ?? 'Mata Kuliah';
+      await Future.wait(
+        uniqueCoursesMap.entries.map((entry) async {
+          final csid = entry.key;
+          final c = entry.value;
+          final courseName = c['course_name'] ?? 'Mata Kuliah';
 
-        try {
-          final tasksRes = await http.get(
-            Uri.parse('$_baseUrl/task/get-task-all?classScheduleId=$csid'),
-            headers: _headers(cookie),
-          );
+          try {
+            final tasksRes = await http.get(
+              Uri.parse('$_baseUrl/task/get-task-all?classScheduleId=$csid'),
+              headers: _headers(cookie),
+            ).timeout(const Duration(seconds: 10));
 
-          if (tasksRes.statusCode == 200) {
-            final tData = jsonDecode(tasksRes.body);
-            final rawTasks = tData['response']?['result'] as List? ?? [];
+            if (tasksRes.statusCode == 200) {
+              final tData = jsonDecode(tasksRes.body);
+              final rawTasks = tData['response']?['result'] as List? ?? [];
 
-            for (final t in rawTasks) {
-              final taskId = t['lecturer_task_id'] ?? t['id'];
-              if (taskId == null || uniqueTasksMap.containsKey(taskId)) continue;
+              for (final t in rawTasks) {
+                final taskId = t['lecturer_task_id'] ?? t['id'];
+                if (taskId == null || uniqueTasksMap.containsKey(taskId)) continue;
 
-              final finishDateStr = t['lecturer_task_finish_date'];
-              final finishTimeStr = t['lecturer_task_finish_time'] ?? '23:59:00';
-              DateTime? dueDt;
-              if (finishDateStr != null) {
-                try {
-                  dueDt = DateTime.parse('${finishDateStr}T$finishTimeStr');
-                } catch (_) {}
-              }
+                final finishDateStr = t['lecturer_task_finish_date'];
+                final finishTimeStr = t['lecturer_task_finish_time'] ?? '23:59:00';
+                DateTime? dueDt;
+                if (finishDateStr != null) {
+                  try {
+                    dueDt = DateTime.parse('${finishDateStr}T$finishTimeStr');
+                  } catch (_) {}
+                }
 
-              final subId = t['college_student_task_id'];
-              String statusKey = 'SELESAI';
-              String timeDiffText = '';
+                final subId = t['college_student_task_id'];
+                String statusKey = 'SELESAI';
+                String timeDiffText = '';
 
-              if (subId == null) {
-                if (dueDt != null && now.isAfter(dueDt)) {
-                  statusKey = 'TERLAMBAT';
-                  final diff = now.difference(dueDt);
-                  timeDiffText = diff.inDays > 0 ? 'Lewat ${diff.inDays} hari' : 'Lewat ${diff.inHours} jam';
-                } else {
-                  statusKey = 'BELUM_DIKERJAKAN';
-                  if (dueDt != null) {
-                    final diff = dueDt.difference(now);
-                    if (diff.inDays >= 2) {
-                      timeDiffText = 'Sisa ${diff.inDays} hari';
-                    } else if (diff.inDays == 1) {
-                      timeDiffText = 'Sisa 1 hari ${diff.inHours % 24} jam';
-                    } else if (diff.inHours >= 1) {
-                      timeDiffText = 'Sisa ${diff.inHours} jam';
-                    } else {
-                      timeDiffText = 'Sisa ${diff.inMinutes} mnt';
+                if (subId == null) {
+                  if (dueDt != null && now.isAfter(dueDt)) {
+                    statusKey = 'TERLAMBAT';
+                    final diff = now.difference(dueDt);
+                    timeDiffText = diff.inDays > 0 ? 'Lewat ${diff.inDays} hari' : 'Lewat ${diff.inHours} jam';
+                  } else {
+                    statusKey = 'BELUM_DIKERJAKAN';
+                    if (dueDt != null) {
+                      final diff = dueDt.difference(now);
+                      if (diff.inDays >= 2) {
+                        timeDiffText = 'Sisa ${diff.inDays} hari';
+                      } else if (diff.inDays == 1) {
+                        timeDiffText = 'Sisa 1 hari ${diff.inHours % 24} jam';
+                      } else if (diff.inHours >= 1) {
+                        timeDiffText = 'Sisa ${diff.inHours} jam';
+                      } else {
+                        timeDiffText = 'Sisa ${diff.inMinutes} mnt';
+                      }
                     }
                   }
+                } else {
+                  statusKey = 'SELESAI';
+                  timeDiffText = 'Tepat waktu';
                 }
-              } else {
-                statusKey = 'SELESAI';
-                timeDiffText = 'Tepat waktu';
-              }
 
-              uniqueTasksMap[taskId] = {
-                'id': taskId,
-                'student_nim': nim,
-                'course_name': courseName,
-                'title': t['lecturer_task_title'] ?? t['title'] ?? t['task_title'] ?? 'Tugas Kuliah',
-                'description': t['lecturer_task_description'] ?? t['description'] ?? t['task_description'] ?? '',
-                'session': t['session']?.toString() ?? '-',
-                'due_date': finishDateStr,
-                'due_time': finishTimeStr,
-                'due_iso': dueDt?.toUtc().toIso8601String(),
-                'submitted_id': subId,
-                'status': statusKey,
-                'time_diff_text': timeDiffText,
-                'updated_at': nowIso,
-              };
+                uniqueTasksMap[taskId] = {
+                  'id': taskId,
+                  'student_nim': nim,
+                  'course_name': courseName,
+                  'title': t['lecturer_task_title'] ?? t['title'] ?? t['task_title'] ?? 'Tugas Kuliah',
+                  'description': t['lecturer_task_description'] ?? t['description'] ?? t['task_description'] ?? '',
+                  'session': t['session']?.toString() ?? '-',
+                  'due_date': finishDateStr,
+                  'due_time': finishTimeStr,
+                  'due_iso': dueDt?.toUtc().toIso8601String(),
+                  'submitted_id': subId,
+                  'status': statusKey,
+                  'time_diff_text': timeDiffText,
+                  'updated_at': nowIso,
+                };
+              }
             }
+          } catch (e) {
+            debugPrint('Error fetch tasks for $csid: $e');
           }
-        } catch (e) {
-          debugPrint('Error fetch tasks for $csid: $e');
-        }
-      }
+        }),
+      );
 
       // Bersihkan dan masukkan tugas terbaru mahasiswa ke student_tasks
       final tasksPayload = uniqueTasksMap.values.toList();
@@ -310,37 +312,39 @@ class UtbSyncService {
         final courses = data['response']?['result'] as List? ?? [];
         final List<Map<String, dynamic>> allMaterialsJson = [];
 
-        for (final c in courses) {
-          final cName = c['course_name_id'] ?? c['course_name_en'] ?? 'Mata Kuliah';
-          final cCode = c['course_code'] ?? '';
-          final detail = c['detail'] as Map<String, dynamic>? ?? {};
-          final lecCode = detail['lecturer_code'] ?? '';
-          final lecName = detail['lecturer_name'] ?? 'Dosen Pengampu';
-          final classCode = detail['class_code'] ?? '';
+        await Future.wait(
+          courses.map((c) async {
+            final cName = c['course_name_id'] ?? c['course_name_en'] ?? 'Mata Kuliah';
+            final cCode = c['course_code'] ?? '';
+            final detail = c['detail'] as Map<String, dynamic>? ?? {};
+            final lecCode = detail['lecturer_code'] ?? '';
+            final lecName = detail['lecturer_name'] ?? 'Dosen Pengampu';
+            final classCode = detail['class_code'] ?? '';
 
-          if (lecCode.toString().isEmpty || cCode.toString().isEmpty) continue;
+            if (lecCode.toString().isEmpty || cCode.toString().isEmpty) return;
 
-          try {
-            final matRes = await http.get(
-              Uri.parse('$_baseUrl/material/get?username_dosen=$lecCode&course_code=$cCode&class_code=$classCode'),
-              headers: _headers(cookie),
-            );
-            if (matRes.statusCode == 200) {
-              final matData = jsonDecode(matRes.body);
-              final mats = matData['response']?['result'] as List? ?? [];
-              for (final m in mats) {
-                final model = CourseMaterial.fromJson(
-                  m as Map<String, dynamic>,
-                  defaultCourseName: cName,
-                  defaultLecturerName: lecName,
-                );
-                allMaterialsJson.add(model.toJson(includeBase64: false));
+            try {
+              final matRes = await http.get(
+                Uri.parse('$_baseUrl/material/get?username_dosen=$lecCode&course_code=$cCode&class_code=$classCode'),
+                headers: _headers(cookie),
+              ).timeout(const Duration(seconds: 10));
+              if (matRes.statusCode == 200) {
+                final matData = jsonDecode(matRes.body);
+                final mats = matData['response']?['result'] as List? ?? [];
+                for (final m in mats) {
+                  final model = CourseMaterial.fromJson(
+                    m as Map<String, dynamic>,
+                    defaultCourseName: cName,
+                    defaultLecturerName: lecName,
+                  );
+                  allMaterialsJson.add(model.toJson(includeBase64: false));
+                }
               }
+            } catch (e) {
+              debugPrint('Error fetch materials for $cCode: $e');
             }
-          } catch (e) {
-            debugPrint('Error fetch materials for $cCode: $e');
-          }
-        }
+          }),
+        );
 
         if (allMaterialsJson.isNotEmpty) {
           final prefs = await SharedPreferences.getInstance();
