@@ -118,6 +118,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 return;
                               }
 
+                              final messenger = ScaffoldMessenger.of(this.context);
                               setModalState(() => isLoading = true);
                               final ok = await AuthService.createUser(
                                 nim: nim,
@@ -126,14 +127,17 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 className: cName,
                                 role: role,
                               );
+                              if (!ctx.mounted) return;
                               setModalState(() => isLoading = false);
 
-                              if (ok && mounted) {
+                              if (ok) {
                                 Navigator.pop(ctx);
-                                setState(() {
-                                  _usersFuture = AuthService.fetchUsers();
-                                });
-                                ScaffoldMessenger.of(context).showSnackBar(
+                                if (mounted) {
+                                  setState(() {
+                                    _usersFuture = AuthService.fetchUsers();
+                                  });
+                                }
+                                messenger.showSnackBar(
                                   SnackBar(
                                     content: Text('Akun mahasiswa $name berhasil dibuat!'),
                                     backgroundColor: const Color(0xFF10B981),
@@ -288,6 +292,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 return;
                               }
 
+                              final messenger = ScaffoldMessenger.of(this.context);
                               setModalState(() => isLoading = true);
                               final ok = await AuthService.updateUser(
                                 nim: user.nim,
@@ -296,14 +301,17 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 password: pass.isNotEmpty ? pass : null,
                                 role: role,
                               );
+                              if (!ctx.mounted) return;
                               setModalState(() => isLoading = false);
 
-                              if (ok && mounted) {
+                              if (ok) {
                                 Navigator.pop(ctx);
-                                setState(() {
-                                  _usersFuture = AuthService.fetchUsers();
-                                });
-                                ScaffoldMessenger.of(context).showSnackBar(
+                                if (mounted) {
+                                  setState(() {
+                                    _usersFuture = AuthService.fetchUsers();
+                                  });
+                                }
+                                messenger.showSnackBar(
                                   SnackBar(
                                     content: Text('Akun $name berhasil diperbarui!'),
                                     backgroundColor: const Color(0xFF10B981),

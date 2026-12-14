@@ -288,11 +288,11 @@ class _GpaScreenState extends State<GpaScreen> with SingleTickerProviderStateMix
                               note: noteCtrl.text.trim().isEmpty ? null : noteCtrl.text.trim(),
                             );
 
+                            final messenger = ScaffoldMessenger.of(this.context);
                             await GpaService.saveRecord(_currentNim, record);
                             if (ctx.mounted) Navigator.pop(ctx);
                             _loadRecords();
 
-                            final messenger = ScaffoldMessenger.of(context);
                             messenger.showSnackBar(
                               SnackBar(
                                 content: Text(isEdit ? '✅ Nilai Semester $semesterNum berhasil diperbarui!' : '✅ Semester $semesterNum berhasil disimpan!'),
@@ -441,7 +441,7 @@ class _GpaScreenState extends State<GpaScreen> with SingleTickerProviderStateMix
                   children: [
                     Expanded(
                       child: DropdownButtonFormField<int>(
-                        value: sks,
+                        initialValue: sks,
                         decoration: InputDecoration(
                           labelText: 'SKS',
                           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -456,7 +456,7 @@ class _GpaScreenState extends State<GpaScreen> with SingleTickerProviderStateMix
                     const SizedBox(width: 12),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: grade,
+                        initialValue: grade,
                         decoration: InputDecoration(
                           labelText: 'Target Grade',
                           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
