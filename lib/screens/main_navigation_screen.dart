@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/auth_service.dart';
 import '../services/chat_service.dart';
+import '../services/update_service.dart';
 import 'home_screen.dart';
 import 'schedule_screen.dart';
 import 'chat_list_screen.dart';
@@ -23,6 +24,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     super.initState();
     // Dengarkan notifikasi obrolan masuk secara otomatis di background/foreground
     ChatService.startChatNotificationListener();
+    // Cek pembaruan aplikasi di GitHub Releases setelah layar siap
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        UpdateService.checkAndPrompt(context);
+      }
+    });
   }
 
   @override

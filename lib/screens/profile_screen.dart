@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/auth_service.dart';
+import '../services/update_service.dart';
 import '../widgets/user_avatar.dart';
 import 'connect_utb_webview.dart';
 import 'login_screen.dart';
@@ -1125,6 +1126,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 12),
 
+          // Check App Update Button
+          ListTile(
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              messenger.showSnackBar(
+                const SnackBar(
+                  content: Text('Memeriksa pembaruan di GitHub...'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+              final info = await UpdateService.checkForUpdate(ignoreDismissed: true);
+              if (!mounted) return;
+              if (info != null) {
+                await UpdateService.showUpdateDialog(this.context, info);
+              } else {
+                messenger.showSnackBar(
+                  const SnackBar(
+                    content: Text('✅ Anda sudah menggunakan versi terbaru (v${UpdateService.currentVersion}).'),
+                    backgroundColor: Color(0xFF16A34A),
+                  ),
+                );
+              }
+            },
+            tileColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEEF2FF),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.system_update_rounded, color: Color(0xFF4F46E5), size: 20),
+            ),
+            title: const Text('Cek Pembaruan Aplikasi', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            subtitle: const Text('Versi terpasang: v${UpdateService.currentVersion}', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF94A3B8), size: 14),
+          ),
+          const SizedBox(height: 12),
+
           // Logout Button
           ListTile(
             onTap: _handleLogout,
@@ -1149,7 +1192,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'DDev Hub v1.0.0',
+                  'DDev Hub v${UpdateService.currentVersion}',
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)),
                 ),
                 const Text(
