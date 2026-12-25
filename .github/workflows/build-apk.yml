@@ -40,6 +40,19 @@ jobs:
       - name: Run unit & widget tests
         run: flutter test
 
+      - name: Decode Android Release Keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > android/app/ddev-hub-release.jks
+          cat <<EOF > android/key.properties
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=ddev-hub-release.jks
+          EOF
+
       - name: Extract App Version
         id: version
         run: |

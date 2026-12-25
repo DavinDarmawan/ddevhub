@@ -50,5 +50,11 @@ app.*.map.json
 *.ipa
 DDev-Hub-Release.apk
 
+# Android Release Signing Keys (JANGAN DI-PUSH KE GITHUB)
+*.jks
+*.keystore
+key.properties
+android/key.properties
+
 # Widget Preview related
 .widget_preview/
